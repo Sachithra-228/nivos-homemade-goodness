@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-choc: #4a2617;
+  --color-choc-soft: #6b3a26;
+  --color-berry: #c2185b;
+  --color-berry-dark: #9c0f47;
+  --color-blush: #f6c9d3;
+  --color-cream: #fff4ea;
+  --color-peach: #fce3d2;
+  --color-kraft: #c8945a;
+  --color-kraft-dark: #a8743d;
+  --color-leaf: #4f8a3c;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c4a;
+
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-script: var(--font-dancing), cursive;
+  --font-body: var(--font-poppins), system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(74 38 23 / 0.25);
+  --shadow-lift: 0 22px 45px -18px rgb(74 38 23 / 0.38);
+}
+
+:root {
+  --choc: #4a2617;
+  --choc-soft: #6b3a26;
+  --berry: #c2185b;
+  --blush: #f6c9d3;
+  --cream: #fff4ea;
+  --peach: #fce3d2;
+  --kraft: #c8945a;
+  --leaf: #4f8a3c;
+  --whatsapp: #25d366;
+  color-scheme: light;
+}
+
+html {
+  background: var(--cream);
+  color: var(--choc);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Paper texture (subtle dots) */
+.paper {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgb(200 148 90 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Pink brush stroke behind a key word */
+.brush {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.brush::before {
+  content: "";
+  position: absolute;
+  inset: 52% -0.18em -0.02em -0.18em;
+  z-index: -1;
+  background: var(--blush);
+  border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%;
+  transform: rotate(-1.5deg);
+}
+
+/* Kraft paper */
+.kraft {
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.5px),
+    radial-gradient(rgb(74 38 23 / 0.1) 1px, transparent 1.5px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* Hide scrollbar on horizontal mobile rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Custom cursor: hide native one only where our heart is active */
+@media (pointer: fine) {
+  html.has-heart-cursor,
+  html.has-heart-cursor * { cursor: none !important; }
+}
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); }
+  70% { box-shadow: 0 0 0 18px rgb(37 211 102 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); }
+}
+.wa-pulse { animation: wa-pulse 2.4s ease-out infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 6deg)); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes whisk {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(8px) rotate(12deg); }
+}
+.whisk { animation: whisk 1.6s ease-in-out infinite; transform-origin: 50% 20%; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  60% { transform: scale(1); }
+}
+.heartbeat { animation: heartbeat 1.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
