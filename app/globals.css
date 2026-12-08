@@ -97,12 +97,6 @@ html.lenis body { height: auto; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* Custom cursor: hide native one only where our heart is active */
-@media (pointer: fine) {
-  html.has-heart-cursor,
-  html.has-heart-cursor * { cursor: none !important; }
-}
-
 @keyframes wa-pulse {
   0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); }
   70% { box-shadow: 0 0 0 18px rgb(37 211 102 / 0); }

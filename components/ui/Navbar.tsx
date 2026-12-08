@@ -9,13 +9,9 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { scrollToId } from "./SmoothScroll";
 
 export const NAV_LINKS = [
-  { id: "story", label: "Our Story" },
-  { id: "short-eats", label: "Short Eats" },
-  { id: "traditions", label: "Traditions" },
-  { id: "desserts", label: "Desserts" },
-  { id: "cupcakes", label: "Cupcakes" },
-  { id: "cakes", label: "Cakes" },
-  { id: "gifts", label: "Gifts & Parties" },
+  { id: "short-eats", label: "Menu" },
+  { id: "build-box", label: "Build a Box" },
+  { id: "gifts", label: "Parties" },
   { id: "how-to-order", label: "How to Order" },
 ];
 
@@ -26,7 +22,17 @@ export function Navbar() {
   const count = useCart(selectCount);
   const openCart = useCart((s) => s.open);
   const hydrated = useHydrated();
-  useMotionValueEvent(scrollY, "change", (y) => setShrunk(y > 40));
+  const [active, setActive] = useState("");
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setShrunk(y > 40);
+    const mid = window.innerHeight * 0.4;
+    let cur = "";
+    for (const l of NAV_LINKS) {
+      const el = document.getElementById(l.id);
+      if (el && el.getBoundingClientRect().top <= mid) cur = l.id;
+    }
+    setActive(cur);
+  });
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -53,15 +59,21 @@ export function Navbar() {
       >
         <a href="#top" onClick={go("top")} className="shrink-0 rounded-full" aria-label="NIVOs – back to top">
           <span className={`block origin-left transition-transform duration-300 ${shrunk ? "scale-[0.82]" : ""}`}>
-            <Logo size="sm" />
+            <Logo size="sm" tagline={false} />
           </span>
         </a>
 
-        <ul className="hidden items-center gap-0.5 xl:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} onClick={go(l.id)} className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-choc transition hover:bg-blush/70">
-                {l.label}
+              <a
+                href={`#${l.id}`}
+                onClick={go(l.id)}
+                aria-current={active === l.id ? "true" : undefined}
+                className={`relative block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${active === l.id ? "text-white" : "text-choc hover:bg-blush/70"}`}
+              >
+                {active === l.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-berry" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
+                <span className="relative">{l.label}</span>
               </a>
             </li>
           ))}
@@ -94,7 +106,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            className="grid size-11 place-items-center rounded-full bg-blush/70 text-choc xl:hidden"
+            className="grid size-11 place-items-center rounded-full bg-blush/70 text-choc md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -115,7 +127,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            className="mx-auto mt-2 max-w-7xl rounded-3xl border border-white/60 bg-cream/95 p-3 shadow-lift backdrop-blur-md xl:hidden"
+            className="mx-auto mt-2 max-w-7xl rounded-3xl border border-white/60 bg-cream/95 p-3 shadow-lift backdrop-blur-md md:hidden"
           >
             <ul className="grid grid-cols-2 gap-1">
               {NAV_LINKS.map((l) => (

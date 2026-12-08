@@ -24,11 +24,11 @@ export function buildOrderMessage(customer: CheckoutData, lines: OrderLine[]): s
     .map((l) => `• ${l.name} (${l.variantLabel}) × ${l.qty} = ${formatLkr(l.priceLkr * l.qty)}`);
 
   const out = [
-    "🧁 *New Order – NIVOs Homemade Goodness*",
+    "*New Order – NIVOs Homemade Goodness*",
     "",
-    `👤 Name: ${customer.name}`,
-    customer.fulfilment === "delivery" ? `🚚 Delivery to: ${customer.address}` : "🚚 Pickup",
-    `📅 Needed on: ${formatWhen(customer.date, customer.time)}`,
+    `Name: ${customer.name}`,
+    customer.fulfilment === "delivery" ? `Delivery to: ${customer.address}` : "Pickup",
+    `Needed on: ${formatWhen(customer.date, customer.time)}`,
     "",
     "*Items*",
     ...items,
@@ -38,28 +38,28 @@ export function buildOrderMessage(customer: CheckoutData, lines: OrderLine[]): s
   if (totals.bulkEligible) out.push(`Bulk discount (${BULK_PERCENT}%): –${formatLkr(totals.discount)}`);
   out.push(`*Total: ${formatLkr(totals.total)}*`);
   if (customer.fulfilment === "delivery") out.push("(Delivery charge to be confirmed)");
-  if (customer.notes) out.push("", `📝 Notes: ${customer.notes}`);
+  if (customer.notes) out.push("", `Notes: ${customer.notes}`);
   return out.join("\n");
 }
 
 export function buildEnquiryMessage(productName: string, variantLabel?: string, priceLkr?: number): string {
   const what = variantLabel ? `${productName} (${variantLabel})` : productName;
   const price = priceLkr != null ? ` – ${formatLkr(priceLkr)}` : "";
-  return `Hi NIVOs! 👋 I'd like to ask about *${what}*${price}. Is it available, and how soon can I get it?`;
+  return `Hi NIVOs! I'd like to ask about *${what}*${price}. Is it available, and how soon can I get it?`;
 }
 
 export function buildPartyEnquiryMessage(): string {
   return [
-    "🎉 *Party Order Enquiry – NIVOs Homemade Goodness*",
+    "*Party Order Enquiry – NIVOs Homemade Goodness*",
     "",
     "Hi NIVOs! I'm planning an event and would love a quote.",
     "",
-    "📅 Event date: ",
-    "👥 Number of guests: ",
-    "🍰 Treats I'm interested in: ",
-    "🎁 Gift box packing needed? (Yes/No): ",
-    "🚚 Delivery or Pickup: ",
+    "Event date: ",
+    "Number of guests: ",
+    "Treats I'm interested in: ",
+    "Gift box packing needed? (Yes/No): ",
+    "Delivery or Pickup: ",
     "",
-    "(I understand orders of 100+ pieces get 10% off 💖)",
+    "(I understand orders of 100+ pieces get 10% off)",
   ].join("\n");
 }

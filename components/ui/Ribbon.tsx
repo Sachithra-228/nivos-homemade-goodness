@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { motion } from "framer-motion";
 import { Sparks } from "./icons";
 
 /** Berry ribbon banner used for chapter titles (like the NIVOs posts). */
@@ -16,7 +19,6 @@ export function Ribbon({ children, icon, className = "" }: { children: ReactNode
 }
 
 export function ChapterHeading({
-  chapter,
   title,
   icon,
   tagline,
@@ -24,31 +26,41 @@ export function ChapterHeading({
   titleId,
 }: {
   titleId?: string;
-  chapter?: string;
   title: string;
   icon?: ReactNode;
   tagline?: string;
   light?: boolean;
 }) {
   return (
-    <header className="mb-10 flex flex-col items-center text-center sm:mb-14" data-heading>
-      {chapter && (
-        <p data-heading-eyebrow className={`font-script text-2xl font-bold sm:text-3xl ${light ? "text-blush" : "text-choc-soft"}`}>
-          {chapter}
-        </p>
-      )}
-      <div data-heading-ribbon className="mt-2">
+    <motion.header
+      className="mb-10 flex flex-col items-center text-center sm:mb-14"
+      data-heading
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.25 }}
+    >
+      <motion.div
+        data-heading-ribbon
+        className="mt-2"
+        variants={{ hidden: { scaleX: 0.2, y: -30, rotate: -4, opacity: 0 }, show: { scaleX: 1, y: 0, rotate: 0, opacity: 1 } }}
+        transition={{ type: "spring", stiffness: 260, damping: 15 }}
+      >
         <Ribbon icon={icon}>
           <h2 id={titleId}>{title}</h2>
         </Ribbon>
-      </div>
+      </motion.div>
       {tagline && (
-        <p data-heading-tagline className={`mt-5 flex items-center gap-2 text-base sm:text-lg ${light ? "text-cream/90" : "text-choc-soft"}`}>
+        <motion.p
+          data-heading-tagline
+          className={`mt-5 flex items-center gap-2 text-base sm:text-lg ${light ? "text-cream/90" : "text-choc-soft"}`}
+          variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+        >
           <Sparks className="w-6 -scale-x-100 text-berry" />
           {tagline}
           <Sparks className="w-6 text-berry" />
-        </p>
+        </motion.p>
       )}
-    </header>
+    </motion.header>
   );
 }

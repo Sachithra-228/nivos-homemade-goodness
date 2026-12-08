@@ -199,7 +199,7 @@ export function CartDrawer() {
                   <div className="mt-5 rounded-2xl bg-peach p-4">
                     <p className="text-sm font-medium text-choc">
                       {totals.bulkEligible ? (
-                        <>🎉 Bulk discount unlocked: {BULK_PERCENT}% off!</>
+                        <>Bulk discount unlocked: {BULK_PERCENT}% off!</>
                       ) : (
                         <>
                           Add <strong>{totals.piecesToBulk}</strong> more piece{totals.piecesToBulk === 1 ? "" : "s"} for {BULK_PERCENT}% off
@@ -258,7 +258,7 @@ export function CartDrawer() {
                         <label key={opt} className={`relative cursor-pointer rounded-full py-2.5 text-center font-semibold capitalize transition ${form.fulfilment === opt ? "text-white" : "text-choc"}`}>
                           <input type="radio" name="fulfilment" value={opt} checked={form.fulfilment === opt} onChange={() => update("fulfilment", opt)} className="sr-only" />
                           {form.fulfilment === opt && <motion.span layoutId="fulfil-pill" className="absolute inset-0 -z-0 rounded-full bg-berry" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
-                          <span className="relative">{opt === "delivery" ? "🚚 Delivery" : "🏠 Pickup"}</span>
+                          <span className="relative">{opt === "delivery" ? "Delivery" : "Pickup"}</span>
                         </label>
                       ))}
                     </div>

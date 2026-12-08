@@ -5,7 +5,6 @@ import { Navbar } from "@/components/ui/Navbar";
 import { CartDrawer } from "@/components/ui/CartDrawer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { HeartCursor } from "@/components/ui/HeartCursor";
 import { Intro } from "@/components/ui/Intro";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Hero } from "@/components/sections/Hero";
@@ -14,6 +13,7 @@ import { ShortEats } from "@/components/sections/ShortEats";
 import { Traditions } from "@/components/sections/Traditions";
 import { Desserts } from "@/components/sections/Desserts";
 import { Cupcakes } from "@/components/sections/Cupcakes";
+import { BuildBox } from "@/components/sections/BuildBox";
 import { Cakes } from "@/components/sections/Cakes";
 import { GiftBox } from "@/components/sections/GiftBox";
 import { HowToOrder } from "@/components/sections/HowToOrder";
@@ -70,7 +70,6 @@ export default async function Home() {
       <Intro />
       <SmoothScroll />
       <ScrollProgress />
-      <HeartCursor />
       <Navbar />
       <main id="main">
         <Hero collage={bySlug("chicken-roll", "rainbow-cake-cup", "brownie-chocochips", "caramel-pudding")} />
@@ -80,6 +79,7 @@ export default async function Home() {
         <Desserts products={cat("desserts")} />
         <Cupcakes cupcakes={cat("cupcakes")} cakeCups={cat("cake-cups")} />
         <Cakes products={cat("cakes")} />
+        <BuildBox products={[...cat("cupcakes"), ...cat("cake-cups")]} />
         <GiftBox treats={bySlug("classic-brownie", "rainbow-cake-cup", "vanilla-cupcake", "chicken-roll")} />
         <HowToOrder />
       </main>

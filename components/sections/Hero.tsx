@@ -4,7 +4,7 @@ import { useRef } from "react";
 import type { Product } from "@/lib/types";
 import { useScrollScene } from "@/lib/gsap";
 import { Logo } from "@/components/ui/Logo";
-import { HeartIcon, LeafIcon, Sparks, WhatsAppIcon, WhiskIcon } from "@/components/ui/icons";
+import { LeafIcon, Sparks, WhatsAppIcon, WhiskIcon } from "@/components/ui/icons";
 import { ProductImage } from "@/components/ui/ProductCard";
 import { scrollToId } from "@/components/ui/SmoothScroll";
 import { onIntroDone } from "@/components/ui/Intro";
@@ -12,12 +12,12 @@ import { waLink } from "@/lib/whatsapp";
 
 const FLOATERS = [
   { kind: "leaf", x: "6%", y: "18%", s: 44, r: -30, speed: 0.6, c: "text-leaf" },
-  { kind: "heart", x: "16%", y: "70%", s: 22, r: 12, speed: 1.2, c: "text-berry" },
+  { kind: "sprinkle", x: "16%", y: "70%", s: 22, r: 12, speed: 1.2, c: "text-berry" },
   { kind: "leaf", x: "88%", y: "12%", s: 52, r: 120, speed: 0.9, c: "text-leaf/80" },
-  { kind: "heart", x: "92%", y: "58%", s: 28, r: -14, speed: 0.5, c: "text-blush" },
-  { kind: "heart", x: "46%", y: "8%", s: 16, r: 8, speed: 1.4, c: "text-berry/70" },
+  { kind: "sprinkle", x: "92%", y: "58%", s: 28, r: -14, speed: 0.5, c: "text-blush" },
+  { kind: "sprinkle", x: "46%", y: "8%", s: 16, r: 8, speed: 1.4, c: "text-berry/70" },
   { kind: "leaf", x: "52%", y: "88%", s: 36, r: 200, speed: 1.1, c: "text-leaf/70" },
-  { kind: "heart", x: "70%", y: "82%", s: 20, r: -20, speed: 0.8, c: "text-berry/60" },
+  { kind: "sprinkle", x: "70%", y: "82%", s: 20, r: -20, speed: 0.8, c: "text-berry/60" },
   { kind: "leaf", x: "28%", y: "40%", s: 26, r: 60, speed: 1.6, c: "text-leaf/50" },
 ] as const;
 
@@ -81,7 +81,7 @@ export function Hero({ collage }: { collage: Product[] }) {
 
       {FLOATERS.map((f, i) => (
         <span key={i} data-floater data-speed={f.speed} aria-hidden="true" className={`pointer-events-none absolute ${f.c}`} style={{ left: f.x, top: f.y, width: f.s, transform: `rotate(${f.r}deg)` }}>
-          {f.kind === "leaf" ? <LeafIcon className="w-full" /> : <HeartIcon className="w-full" />}
+          {f.kind === "leaf" ? <LeafIcon className="w-full" /> : <span className="block h-[0.4em] w-full rounded-full bg-current" style={{ height: f.s * 0.38 }} />}
         </span>
       ))}
 
@@ -125,7 +125,7 @@ export function Hero({ collage }: { collage: Product[] }) {
               Explore the Menu
             </a>
             <a
-              href={waLink("Hi NIVOs! 👋 I'd like to place an order.")}
+              href={waLink("Hi NIVOs! I'd like to place an order.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-whatsapp-dark px-7 py-3.5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#0f7a40]"

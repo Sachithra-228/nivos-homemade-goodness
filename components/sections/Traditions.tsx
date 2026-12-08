@@ -85,7 +85,7 @@ export function Traditions({ products }: { products: Product[] }) {
       </div>
 
       <div className="relative mx-auto max-w-5xl px-5">
-        <ChapterHeading titleId="traditions-title" chapter="Chapter 2" title="Sri Lankan Traditions" icon={<FlowerIcon />} tagline="Gnanakatha & Kokis" />
+        <ChapterHeading titleId="traditions-title" title="Sri Lankan Traditions" icon={<FlowerIcon />} tagline="Gnanakatha & Kokis" />
         <p data-reveal className="mx-auto -mt-4 mb-12 max-w-2xl text-center text-lg text-choc-soft">
           The crunchy, buttery sweets that fill every table at <em className="font-script text-2xl font-bold not-italic text-berry">Avurudu</em>. Made the traditional way, so every bite tastes like a visit to your grandmother&rsquo;s house.
         </p>

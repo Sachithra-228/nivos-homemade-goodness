@@ -59,7 +59,7 @@ function CakeShowcase({ product, flip }: { product: Product; flip: boolean }) {
             className="rounded-full bg-choc px-6 py-3 font-semibold text-cream shadow-soft transition hover:bg-berry active:scale-95 motion-reduce:active:scale-100"
             aria-label={`Add ${product.name} (${v.label}) to cart`}
           >
-            {added ? "Added ♥" : "Add to cart"}
+            {added ? "Added" : "Add to cart"}
           </button>
           <a
             href={waLink(buildEnquiryMessage(product.name, v.label, v.priceLkr))}
@@ -101,7 +101,7 @@ export function Cakes({ products }: { products: Product[] }) {
   return (
     <section ref={ref} id="cakes" aria-labelledby="cakes-title" className="relative overflow-hidden py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <ChapterHeading titleId="cakes-title" chapter="Chapter 5" title="Signature Cakes" icon={<CakeIcon />} tagline="1 kg cakes for every celebration" />
+        <ChapterHeading titleId="cakes-title" title="Signature Cakes" icon={<CakeIcon />} tagline="1 kg cakes for every celebration" />
         <div className="space-y-24 md:space-y-32">
           {products.map((p, i) => (
             <CakeShowcase key={p.slug} product={p} flip={i % 2 === 1} />

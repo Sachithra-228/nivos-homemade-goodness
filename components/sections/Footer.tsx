@@ -1,9 +1,7 @@
 import { Logo } from "@/components/ui/Logo";
-import { HeartIcon, LeafIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { LeafIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { site, whatsappNumber } from "@/lib/site";
 import { waLink } from "@/lib/whatsapp";
-
-const STRIP = ["Homemade", "Freshly Made", "Quality Ingredients", "Perfect for Sharing", "Orders for Parties & Special Occasions Welcome!"];
 
 export function Footer() {
   const tel = (n: string) => `tel:+94${n.replace(/\D/g, "").replace(/^0/, "")}`;
@@ -49,13 +47,13 @@ export function Footer() {
         <div className="text-center md:text-left">
           <h2 className="font-display text-xl font-semibold text-blush">Delivery &amp; pickup</h2>
           <ul className="mt-3 space-y-2 text-cream/90">
-            <li>🚚 Delivery within {site.deliveryRadiusKm} km (charges vary by location)</li>
-            <li>🏠 Pickup available</li>
-            <li>🎁 Nice packing for all orders</li>
-            <li>🎉 10% off on 100+ pieces</li>
+            <li>Delivery within {site.deliveryRadiusKm} km (charges vary by location)</li>
+            <li>Pickup available</li>
+            <li>Nice packing for all orders</li>
+            <li>10% off on 100+ pieces</li>
           </ul>
           <a
-            href={waLink("Hi NIVOs! 👋 I'd like to place an order.")}
+            href={waLink("Hi NIVOs! I'd like to place an order.")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-whatsapp-dark px-6 py-3 font-semibold text-white transition hover:bg-[#0f7a40]"
@@ -65,19 +63,17 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="bg-berry py-3">
-        <p className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-5 text-center text-sm font-medium text-white">
-          {STRIP.map((s, i) => (
-            <span key={s} className="inline-flex items-center gap-3">
-              {s}
-              {i < STRIP.length - 1 && <HeartIcon className="size-3 text-blush" />}
-            </span>
-          ))}
+      <div className="border-t border-cream/10">
+        <p className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-5 pb-24 pt-5 text-center text-xs text-cream/70 sm:justify-between sm:pb-5 sm:pr-24">
+          <span>© {new Date().getFullYear()} NIVOs – Homemade Goodness, Kaduwela.</span>
+          <span>
+            Built by{" "}
+            <a href="https://teamsyncode.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-blush underline-offset-4 transition hover:text-white hover:underline">
+              teamsyncode.com
+            </a>
+          </span>
         </p>
       </div>
-      <p className="py-4 text-center text-xs text-cream/70">
-        © {new Date().getFullYear()} NIVOs – Homemade Goodness, Kaduwela. Made with <HeartIcon className="inline size-3 text-berry" /> in Sri Lanka.
-      </p>
     </footer>
   );
 }

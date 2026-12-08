@@ -27,11 +27,11 @@ export function Cupcakes({ cupcakes, cakeCups }: { cupcakes: Product[]; cakeCups
   return (
     <section ref={ref} id="cupcakes" aria-labelledby="cupcakes-title" className="relative overflow-hidden bg-gradient-to-b from-cream via-blush/30 to-cream py-24">
       <div className="relative mx-auto max-w-6xl px-5">
-        <ChapterHeading titleId="cupcakes-title" chapter="Chapter 4" title="Cupcakes & Cake Cups" icon={<CupcakeIcon />} tagline="Soft, moist & full of happiness" />
+        <ChapterHeading titleId="cupcakes-title" title="Cupcakes & Cake Cups" icon={<CupcakeIcon />} tagline="Soft, moist & full of happiness" />
 
         {maxSave > 0 && (
           <p data-reveal className="mx-auto mb-10 w-fit rotate-[-2deg] rounded-2xl bg-berry px-6 py-3 text-center font-display text-xl font-semibold text-white shadow-soft">
-            6-pack deal: save up to {formatLkr(maxSave)} 🧁
+            6-pack deal: save up to {formatLkr(maxSave)}
           </p>
         )}
 

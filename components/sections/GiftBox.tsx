@@ -72,7 +72,7 @@ export function GiftBox({ treats }: { treats: Product[] }) {
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 px-5 md:grid-cols-2">
         <div data-gift-copy className="flex flex-col items-center text-center md:items-start md:text-left">
           <div className="w-full md:[&_header]:items-start md:[&_header]:text-left">
-            <ChapterHeading titleId="gifts-title" chapter="For every occasion" title="Gift Boxes & Parties" icon={<GiftIcon />} light />
+            <ChapterHeading titleId="gifts-title" title="Gift Boxes & Parties" icon={<GiftIcon />} light />
           </div>
           <p className="-mt-6 max-w-md text-lg text-cream/90">
             Birthdays, office treats, family gatherings and small celebrations. Every order is packed nicely in our kraft gift boxes, ready to give.
@@ -109,7 +109,7 @@ export function GiftBox({ treats }: { treats: Product[] }) {
           {/* box front */}
           <div className="kraft absolute inset-x-0 bottom-0 h-[50%] rounded-b-2xl shadow-lift">
             <div data-body-ribbon className="absolute inset-y-0 left-1/2 w-9 -translate-x-1/2 bg-berry" />
-            <span className="absolute bottom-4 left-4 rotate-[-6deg] rounded-full bg-cream px-3 py-1 font-script text-lg font-bold text-choc">NIVOs ♥</span>
+            <span className="absolute bottom-4 left-4 rotate-[-6deg] rounded-full bg-cream px-3 py-1 font-script text-lg font-bold text-choc">NIVOs</span>
           </div>
           {/* lid */}
           <div data-lid className="absolute inset-x-[-6%] bottom-[48%] h-[16%]">
@@ -128,9 +128,9 @@ export function GiftBox({ treats }: { treats: Product[] }) {
             { l: "20%", t: "30%" },
             { l: "78%", t: "36%" },
           ].map((s, i) => (
-            <span key={i} data-sparkle className="absolute text-2xl text-blush" style={{ left: s.l, top: s.t }} aria-hidden="true">
-              ✦
-            </span>
+            <svg key={i} data-sparkle viewBox="0 0 24 24" className="absolute size-6 text-blush" style={{ left: s.l, top: s.t }} aria-hidden="true">
+              <path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
+            </svg>
           ))}
         </div>
       </div>

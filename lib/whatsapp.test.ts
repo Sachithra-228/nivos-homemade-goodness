@@ -10,23 +10,23 @@ const customer = { name: "Amaya", fulfilment: "delivery" as const, address: "12 
 describe("buildOrderMessage", () => {
   it("formats items and totals", () => {
     const msg = buildOrderMessage(customer, lines);
-    expect(msg).toContain("🧁 *New Order – NIVOs Homemade Goodness*");
-    expect(msg).toContain("👤 Name: Amaya");
-    expect(msg).toContain("🚚 Delivery to: 12 Temple Rd, Kaduwela");
+    expect(msg).toContain("*New Order – NIVOs Homemade Goodness*");
+    expect(msg).toContain("Name: Amaya");
+    expect(msg).toContain("Delivery to: 12 Temple Rd, Kaduwela");
     expect(msg).toContain("• Chicken Roll (1 pc) × 20 = Rs. 2,600");
     expect(msg).toContain("• Classic Brownie (6 pack) × 2 = Rs. 2,500");
     expect(msg).toContain("Subtotal: Rs. 5,100");
     expect(msg).not.toContain("Bulk discount");
     expect(msg).toContain("*Total: Rs. 5,100*");
     expect(msg).toContain("(Delivery charge to be confirmed)");
-    expect(msg).toContain("📝 Notes: Happy birthday packing please");
+    expect(msg).toContain("Notes: Happy birthday packing please");
   });
 
   it("adds the bulk discount line when eligible", () => {
     const msg = buildOrderMessage({ ...customer, fulfilment: "pickup", notes: "" }, [
       { name: "Chicken Roll", variantLabel: "1 pc", priceLkr: 130, pieces: 1, qty: 100 },
     ]);
-    expect(msg).toContain("🚚 Pickup");
+    expect(msg).toContain("Pickup");
     expect(msg).toContain("Bulk discount (10%): –Rs. 1,300");
     expect(msg).toContain("*Total: Rs. 11,700*");
     expect(msg).not.toContain("Delivery charge");

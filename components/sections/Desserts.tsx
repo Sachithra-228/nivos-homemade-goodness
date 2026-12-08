@@ -75,7 +75,7 @@ export function Desserts({ products }: { products: Product[] }) {
       </svg>
 
       <div className="relative mx-auto max-w-6xl px-5">
-        <ChapterHeading titleId="desserts-title" chapter="Chapter 3" title="Desserts" icon={<PuddingIcon />} tagline="Silky puddings & fudgy brownies" />
+        <ChapterHeading titleId="desserts-title" title="Desserts" icon={<PuddingIcon />} tagline="Silky puddings & fudgy brownies" />
         <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
           {products.map((p) => (
             <ProductCard key={p.slug} product={p} layered={layered.has(p.slug)} imageClassName="aspect-square" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 270px" />

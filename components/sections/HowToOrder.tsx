@@ -30,7 +30,7 @@ export function HowToOrder() {
   return (
     <section ref={ref} id="how-to-order" aria-labelledby="how-title" className="relative py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <ChapterHeading titleId="how-title" chapter="Easy as 1, 2, 3" title="How to Order" tagline="No sign-up, no payment online" />
+        <ChapterHeading titleId="how-title" title="How to Order" tagline="No sign-up, no payment online" />
         <ol data-steps className="relative grid gap-10 md:grid-cols-3 md:gap-8">
           <span data-line aria-hidden="true" className="absolute left-9 top-4 h-[calc(100%-2rem)] w-1 rounded bg-[repeating-linear-gradient(180deg,#C2185B_0_10px,transparent_10px_18px)] md:left-[16%] md:right-[16%] md:top-9 md:h-1 md:w-auto md:bg-[repeating-linear-gradient(90deg,#C2185B_0_10px,transparent_10px_18px)]" />
           {STEPS.map((s, i) => (

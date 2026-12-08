@@ -4,15 +4,15 @@ import { useRef } from "react";
 import type { Product } from "@/lib/types";
 import { reveal, simpleFades, useScrollScene } from "@/lib/gsap";
 import { ProductImage } from "@/components/ui/ProductCard";
-import { HeartIcon, LeafIcon, Sparks } from "@/components/ui/icons";
+import { GiftIcon, LeafIcon, Sparks, WhiskIcon } from "@/components/ui/icons";
 
 const STORY =
   "Every roll is rolled by hand, every pudding is set overnight, and every cake comes out of our own oven in Kaduwela. We cook the way our families taught us: real butter, fresh eggs, quality ingredients and plenty of love. No shortcuts, just homemade goodness made to share.";
 
 const BADGES = [
-  { label: "Homemade", icon: "🏡" },
-  { label: "Quality Ingredients", icon: "🧈" },
-  { label: "Perfect for Sharing", icon: "💝" },
+  { label: "Homemade", icon: WhiskIcon },
+  { label: "Quality Ingredients", icon: LeafIcon },
+  { label: "Perfect for Sharing", icon: GiftIcon },
 ];
 
 export function Story({ image }: { image?: Product }) {
@@ -44,7 +44,7 @@ export function Story({ image }: { image?: Product }) {
             {image && <ProductImage product={{ ...image, imageAlt: "A freshly baked homemade butter cake from the NIVOs kitchen" }} sizes="(max-width: 768px) 90vw, 440px" />}
           </div>
           <span className="kraft absolute -bottom-5 -right-3 rotate-6 rounded-xl px-4 py-2 font-script text-2xl font-bold text-choc shadow-soft" aria-hidden="true">
-            baked today ♥
+            baked today
           </span>
         </div>
 
@@ -66,9 +66,8 @@ export function Story({ image }: { image?: Product }) {
           <ul className="mt-8 flex flex-wrap gap-3" aria-label="What makes NIVOs special">
             {BADGES.map((b) => (
               <li key={b.label} data-badge data-reveal className="flex items-center gap-2 rounded-full bg-white px-4 py-2.5 font-semibold text-choc shadow-soft ring-2 ring-blush">
-                <span aria-hidden="true">{b.icon}</span>
+                <b.icon className="h-5 w-5 text-berry" />
                 {b.label}
-                <HeartIcon className="size-3.5 text-berry" />
               </li>
             ))}
           </ul>

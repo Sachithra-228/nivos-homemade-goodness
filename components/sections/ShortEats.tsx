@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { ChapterHeading } from "@/components/ui/Ribbon";
 import { CutletIcon, RollIcon } from "@/components/ui/icons";
 
-/** Chapter 1 – horizontal pinned gallery on desktop, stacked reveals on mobile. */
+/** Short eats – horizontal pinned gallery on desktop, stacked reveals on mobile. */
 export function ShortEats({ rolls, cutlets }: { rolls: Product[]; cutlets: Product[] }) {
   const ref = useRef<HTMLElement>(null);
   const items = [...rolls, ...cutlets];
@@ -46,7 +46,7 @@ export function ShortEats({ rolls, cutlets }: { rolls: Product[]; cutlets: Produ
     <section ref={ref} id="short-eats" aria-labelledby="short-eats-title" className="relative overflow-hidden py-20 md:flex md:h-screen md:items-center md:py-0">
       <div data-track className="flex flex-col gap-8 px-5 md:w-max md:flex-row md:items-center md:gap-10 md:pl-[6vw] md:pr-[10vw]">
         <div className="md:w-[34vw] md:max-w-lg md:shrink-0">
-          <ChapterHeading titleId="short-eats-title" chapter="Chapter 1" title="Rolls & Cutlets" icon={<RollIcon />} tagline="Crispy, golden and made fresh" />
+          <ChapterHeading titleId="short-eats-title" title="Rolls & Cutlets" icon={<RollIcon />} tagline="Crispy, golden and made fresh" />
           <p className="mx-auto -mt-4 max-w-md text-center text-lg text-choc-soft">
             Sri Lankan short eats, hand-rolled and crumbed in our kitchen. The tea-time favourite for offices, parties and family visits.
           </p>
